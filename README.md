@@ -1,19 +1,19 @@
 # Jari Open World 3D
 
-Protótipo inicial de exploração geográfica em terceira pessoa para Vitória do Jari (AP).
+Protótipo de exploração em terceira pessoa centrado em Vitória do Jari (AP), com mapa vetorial gratuito.
+
+## Tecnologia de mapas
+- **MapLibre GL JS** para renderização WebGL do mapa.
+- **OpenFreeMap** como provedor público de estilos e tiles vetoriais.
+- Dados cartográficos derivados do **OpenStreetMap**.
+- Camada de extrusão de edifícios em 3D quando houver geometrias e alturas disponíveis nos dados.
+
+O mapa público do OpenFreeMap não exige chave de API nem cadastro. É um serviço comunitário fornecido em regime de melhor esforço; para um produto com tráfego elevado ou disponibilidade contratual, considere hospedar seus próprios tiles ou contratar um provedor.
 
 ## Executar
-- Abra https://brenner279.github.io/Jogovtj/ ou sirva esta pasta em um servidor HTTP local.
-- O protótipo abre uma visualização geográfica inicial centrada em Vitória do Jari.
-- Para o cenário fotorealista, informe uma chave do Google Maps Platform no início do jogo.
-
-## Google Photorealistic 3D Tiles
-1. Crie um projeto no Google Cloud.
-2. Ative a Maps Tiles API e configure faturamento e restrições da chave.
-3. Informe a chave no campo do jogo. A chave fica apenas na sessão do navegador; não a grave no código nem no repositório.
-4. A disponibilidade e o nível de detalhe das imagens 3D dependem da cobertura da região e das condições da API.
-
-Documentação oficial: https://developers.google.com/maps/documentation/tile/3d-tiles
+- Abra https://brenner279.github.io/Jogovtj/ ou sirva esta pasta por HTTP.
+- É necessária conexão com a internet para carregar o estilo e os tiles públicos.
+- Não é necessário informar chave Google ou qualquer outra chave.
 
 ## Controles
 - WASD ou setas: movimentar
@@ -21,6 +21,12 @@ Documentação oficial: https://developers.google.com/maps/documentation/tile/3d
 - V: entrar/sair do veículo
 - R: retornar ao ponto inicial
 - No celular: controles direcionais na tela
+- Mouse/toque: navegar no mapa quando não estiver usando os controles de movimento
 
-## Estado do protótipo
-Esta primeira versão valida a cena geográfica, a integração opcional com Google Photorealistic 3D Tiles, o deslocamento básico e a alternância entre personagem e veículo. Ainda não contém colisões realistas, malha viária navegável, modelos detalhados, pedestres ou missões.
+## Atribuição e dados
+Mapa e dados: © OpenStreetMap contributors. Tiles e estilos: OpenFreeMap. Consulte os termos e recomendações de uso:
+- https://openfreemap.org/
+- https://www.openstreetmap.org/copyright
+
+## Limitações atuais
+Esta é uma migração da camada cartográfica, não um jogo completo. Os prédios 3D dependem da cobertura e dos atributos existentes no OpenStreetMap; edifícios sem geometria ou altura cadastrada podem não aparecer ou ter altura aproximada. O cenário não é fotogrametria. Personagem e veículo ainda são marcadores provisórios; colisões, modelos 3D animados, física veicular, pedestres, missões e navegação viária ainda precisam ser implementados.

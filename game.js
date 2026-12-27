@@ -1,4 +1,4 @@
-import maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
+import * as maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
 
 const CITY = { lon: -52.8816, lat: -0.9348 };
 const $ = (id) => document.getElementById(id);

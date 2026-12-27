@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>Jari Open World 3D</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+</head>
+<body>
+  <main id="game">
+    <div id="cesiumContainer"></div>
+    <section class="hud top">
+      <div class="brand"><span class="dot"></span><div><b>JARI OPEN WORLD</b><small>VITÓRIA DO JARI • AMAPÁ</small></div></div>
+      <div class="status" id="status">Modo exploração · a pé</div>
+    </section>
+    <section class="hud bottom">
+      <div class="help"><b>CONTROLES</b><span>WASD / setas: mover</span><span>Shift: correr</span><span>Mouse: olhar · V: veículo</span><span>R: voltar ao centro</span></div>
+      <div class="speed"><strong id="speed">0</strong><small>KM/H</small></div>
+    </section>
+    <div class="mobile-controls" aria-label="Controles de toque">
+      <div class="pad">
+        <button data-key="w" class="up">▲</button>
+        <button data-key="a" class="left">◀</button>
+        <button data-key="s" class="down">▼</button>
+        <button data-key="d" class="right">▶</button>
+      </div>
+      <button id="vehicleBtn" class="vehicle">ENTRAR NO VEÍCULO</button>
+    </div>
+    <section id="setup" class="setup">
+      <div class="setup-card">
+        <p class="eyebrow">PROTÓTIPO JOGÁVEL</p>
+        <h1>Jari Open World 3D</h1>
+        <p>Explore uma primeira visualização geográfica de Vitória do Jari. Para carregar o cenário 3D fotorealista do Google, informe uma chave de API válida com a Maps Tiles API habilitada.</p>
+        <label for="apiKey">Chave Google Maps Platform (opcional)</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave de API">
+        <div class="actions"><button id="startBtn">INICIAR EXPLORAÇÃO</button><button id="skipBtn" class="secondary">ABRIR MAPA BASE</button></div>
+        <small>A chave é usada somente nesta sessão do navegador. Não a publique no repositório.</small>
+      </div>
+    </section>
+    <div id="notice" role="status"></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

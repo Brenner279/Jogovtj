@@ -6,15 +6,14 @@
   <meta name="theme-color" content="#101820">
   <title>Jari Open World 3D</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
-  <link href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css">
 </head>
 <body>
   <main id="game">
-    <div id="cesiumContainer"></div>
+    <div id="map" aria-label="Mapa 3D de Vitória do Jari"></div>
     <section class="hud top">
       <div class="brand"><span class="dot"></span><div><b>JARI OPEN WORLD</b><small>VITÓRIA DO JARI • AMAPÁ</small></div></div>
-      <div class="status" id="status">Modo exploração · a pé</div>
+      <div class="status" id="status">Carregando mapa gratuito…</div>
     </section>
     <section class="hud bottom">
       <div class="help"><b>CONTROLES</b><span>WASD / setas: mover</span><span>Shift: correr</span><span>Mouse: olhar · V: veículo</span><span>R: voltar ao centro</span></div>
@@ -29,18 +28,11 @@
       </div>
       <button id="vehicleBtn" class="vehicle">ENTRAR NO VEÍCULO</button>
     </div>
-    <section id="setup" class="setup">
-      <div class="setup-card">
-        <p class="eyebrow">PROTÓTIPO JOGÁVEL</p>
-        <h1>Jari Open World 3D</h1>
-        <p>Explore uma primeira visualização geográfica de Vitória do Jari. Para carregar o cenário 3D fotorealista do Google, informe uma chave de API válida com a Maps Tiles API habilitada.</p>
-        <label for="apiKey">Chave Google Maps Platform (opcional)</label>
-        <input id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave de API">
-        <div class="actions"><button id="startBtn">INICIAR EXPLORAÇÃO</button><button id="skipBtn" class="secondary">ABRIR MAPA BASE</button></div>
-        <small>A chave é usada somente nesta sessão do navegador. Não a publique no repositório.</small>
-      </div>
+    <section id="loading" class="loading">
+      <div class="loading-card"><span class="loader"></span><b>Preparando Vitória do Jari</b><small>Carregando mapa vetorial gratuito…</small></div>
     </section>
     <div id="notice" role="status"></div>
+    <div class="attribution">Mapa: © OpenStreetMap · Tiles: OpenFreeMap · <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a></div>
   </main>
   <script type="module" src="./game.js"></script>
 </body>
